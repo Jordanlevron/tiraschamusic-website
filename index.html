@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תירס חם</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --bg:#f6efc4;
+    --surface:#fffdf5;
+    --surface-line: rgba(74,66,56,0.12);
+    --ink:#4a4238;
+    --ink-dim:#6a5c47;
+    --red:#c97067;
+    --red-deep:#a85650;
+    --yellow:#ecf85e;
+    --label-gold:#7a5d16;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Assistant',"Segoe UI",Arial,sans-serif;
+    direction:rtl;
+    line-height:1.55;
+  }
+  h1,h2,h3{text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:absolute; top:-100px; right:10px; z-index:1000;
+    background:var(--red); color:#fff; padding:10px 18px; border-radius:4px;
+    text-decoration:none; font-weight:700; transition:top .2s;
+  }
+  .skip-link:focus{ top:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .logo-sparkle{ animation:none; }
+    .carousel-slide, .carousel-track{ transition:none; }
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:40;
+    background:#4a4238;
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px; max-width:1040px;
+  }
+  .brand{ display:flex; align-items:center; gap:6px; text-decoration:none; }
+  .brand .wordmark-img{ height:28px; width:auto; }
+  .brand .mic-img{ height:38px; width:auto; }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-size:14px; font-weight:600; color:#f6efc4; text-decoration:none; opacity:.85;
+  }
+  .nav-links a:hover{ opacity:1; }
+  .nav-cta{
+    background:var(--red); color:#fff !important; font-weight:700; font-size:13.5px;
+    padding:9px 18px; border-radius:4px; opacity:1 !important; direction:ltr;
+  }
+
+  /* floating contact icons - fixed over everything, follows scroll */
+  .float-contact{
+    position:fixed; bottom:22px; left:18px; z-index:200;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .float-icon{
+    width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.3); transition:transform .2s;
+  }
+  .float-icon:hover{ transform:scale(1.08); }
+  .float-icon svg{ width:24px; height:24px; }
+  .float-icon.wa{ background:#25D366; }
+  .float-icon.ig{ background:radial-gradient(circle at 30% 110%, #fdf497, #fd5949 45%, #d6249f 70%, #285AEB); }
+  .float-icon.fb{ background:#1877F2; }
+  .float-icon.msg{ background:linear-gradient(135deg, #00B2FF, #006FFF 50%, #A033FF); }
+
+  /* ---------- hero ---------- */
+  .hero-outer{ background:#4a4238; }
+  .hero-video{
+    position:relative; height:100vh; min-height:560px; max-height:900px;
+    max-width:1600px; margin:0 auto; overflow:hidden; background:#000;
+  }
+  .hero-video video{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover;
+    opacity:0; transition:opacity .6s ease;
+    filter:saturate(0.5) contrast(0.92) brightness(0.96) sepia(0.08);
+  }
+  .hero-video video.active{ opacity:1; }
+  .scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(to bottom,
+      rgba(10,9,6,0.18) 0%, rgba(10,9,6,0.22) 40%,
+      rgba(10,9,6,0.55) 75%, rgba(10,9,6,0.82) 100%);
+  }
+  .hero-content{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;
+  }
+  .hero-content img{ height:380px; width:auto; filter:drop-shadow(0 2px 14px rgba(0,0,0,0.4)); display:block; }
+  .hero-logo-wrap{ position:relative; display:inline-block; line-height:0; }
+  .logo-sparkle{
+    position:absolute; width:30px; height:30px; border-radius:50%; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,253,240,0.95) 0%, rgba(236,248,94,0.6) 45%, rgba(236,248,94,0) 72%);
+    mix-blend-mode:screen;
+    pointer-events:none; animation:logo-twinkle 2.6s ease-in-out infinite;
+  }
+  .logo-sparkle.s1{ left:63.5%; top:19.3%; animation-delay:0s; }
+  .logo-sparkle.s2{ left:34.8%; top:32.3%; width:26px; height:26px; animation-delay:0.65s; }
+  .logo-sparkle.s3{ left:28.5%; top:52.3%; width:22px; height:22px; animation-delay:1.3s; }
+  .logo-sparkle.s4{ left:60.7%; top:58.1%; width:26px; height:26px; animation-delay:1.95s; }
+  @keyframes logo-twinkle{
+    0%,100%{ opacity:0.1; transform:translate(-50%,-50%) scale(0.7); }
+    50%{ opacity:1; transform:translate(-50%,-50%) scale(1.35); }
+  }
+  .hero-quote{ max-width:min(760px, 90vw); text-align:right; padding:0 20px; }
+  .hq-label{ font-size:clamp(20px, 3.2vw, 32px); font-weight:700; color:#f6efc4; margin:0 0 14px; }
+  .hq-body{ font-size:clamp(20px, 3.2vw, 32px); font-weight:700; color:#f6efc4; margin:0 0 14px; line-height:1.45; }
+  .hq-punch{ font-size:clamp(20px, 3.2vw, 32px); font-weight:700; color:#f6efc4; margin:0; }
+
+  /* ---------- sections ---------- */
+  section{ padding:68px 0; }
+  .section-head{ text-align:center; margin-bottom:38px; }
+  .section-head h2{ font-family:'Suez One', serif; font-size:30px; color:var(--ink); }
+  .section-head p{ margin:10px 0 0; color:var(--ink-dim); font-size:14.5px; }
+  .surface-section{ background:var(--surface); border-top:1px solid var(--surface-line); border-bottom:1px solid var(--surface-line); }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:center; }
+  .about-grid img{ border-radius:8px; width:100%; height:320px; object-fit:cover; object-position:center 30%; }
+  .about-text h2{ font-family:'Suez One', serif; font-size:28px; margin-bottom:14px; }
+  .about-text p{ color:var(--ink-dim); font-size:15px; margin:0 0 12px; }
+  .about-text p:last-child{ margin-bottom:0; }
+
+  /* booking options */
+  .option-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .option-card{
+    position:relative; background:var(--surface) center/cover no-repeat; border:1px solid var(--surface-line);
+    border-radius:6px; padding:28px 24px; overflow:hidden;
+  }
+  .option-card.has-bg{ border-color:transparent; min-height:180px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .option-card.has-bg::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background:rgba(10,9,6,0.76);
+  }
+  .option-card > *{ position:relative; z-index:1; }
+  .option-card h3{ font-size:18px; margin:0 0 10px; }
+  .option-card p{ font-size:13.5px; color:var(--ink-dim); margin:0; }
+  .option-card.has-bg h3{ color:#f6efc4; }
+  .option-card.has-bg p{ color:#e4d9b8; }
+
+  /* shows */
+  #shows{
+    position:relative; background:#2a2520 url('shows-bg.jpeg') center/cover no-repeat;
+  }
+  #shows::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(10,9,6,0.6), rgba(10,9,6,0.74));
+  }
+  #shows > .wrap{ position:relative; z-index:1; }
+  #shows .section-head h2{ color:#f6efc4; }
+  #shows .section-head p{ color:#e4d9b8; }
+  .show-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .show-card{
+    background:var(--surface); border:1px solid var(--surface-line); border-radius:6px;
+    padding:22px 24px; display:flex; align-items:center; gap:18px;
+  }
+  .show-date{ background:var(--bg); border-radius:4px; padding:10px 14px; text-align:center; min-width:62px; }
+  .show-flyer{ width:84px; height:84px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .show-date .d{ font-size:22px; font-weight:700; color:var(--ink); font-family:'Space Mono',monospace; }
+  .show-date .m{ font-size:11px; color:var(--label-gold); font-weight:700; }
+  .show-info{ flex:1; }
+  .show-info h3{ font-size:17px; color:var(--ink); margin:0 0 4px; }
+  .show-info p{ font-size:13px; color:var(--ink-dim); margin:0 0 10px; }
+  .badge-sm{
+    display:inline-block; background:var(--yellow); color:var(--ink);
+    font-size:11px; font-weight:700; padding:3px 10px; border-radius:16px; margin-bottom:8px;
+  }
+  .show-link{ font-size:13px; font-weight:700; color:var(--red-deep); text-decoration:none; }
+
+  /* gallery carousel (center slide large, neighbors peek on both sides) */
+  .carousel{
+    position:relative; height:440px; overflow:hidden; direction:ltr;
+  }
+  .carousel-track{
+    display:flex; align-items:center; gap:14px; height:100%;
+    transition:transform .7s cubic-bezier(.65,0,.35,1);
+    will-change:transform;
+  }
+  .carousel-slide{
+    flex:0 0 42%; height:100%; border-radius:8px; background-size:cover; background-position:center;
+    transition:opacity .5s, transform .5s, filter .5s;
+    box-shadow:0 10px 30px rgba(74,66,56,0.18);
+  }
+  .carousel-dots{
+    position:absolute; bottom:10px; left:0; right:0; z-index:2;
+    display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:0 20px;
+  }
+  .carousel-dots span{
+    width:6px; height:6px; border-radius:50%; background:rgba(74,66,56,0.35);
+    transition:background .3s, transform .3s;
+  }
+  .carousel-dots span.on{ background:var(--red); transform:scale(1.4); }
+  .carousel-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+    width:40px; height:40px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(74,66,56,0.55); color:#fffdf5; font-size:22px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .25s;
+  }
+  .carousel-arrow:hover{ background:rgba(74,66,56,0.85); }
+  .carousel-arrow.prev{ left:14px; }
+  .carousel-arrow.next{ right:14px; }
+
+  /* play/pause toggle for anything that autoplays indefinitely */
+  .media-toggle{
+    position:absolute; z-index:5; width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(74,66,56,0.55); color:#fffdf5;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .25s;
+  }
+  .media-toggle:hover{ background:rgba(74,66,56,0.85); }
+  .media-toggle .bars{ display:flex; gap:4px; }
+  .media-toggle .bars span{ display:block; width:4px; height:14px; background:#fffdf5; border-radius:1px; }
+  .media-toggle .tri{
+    display:none; width:0; height:0;
+    border-top:7px solid transparent; border-bottom:7px solid transparent;
+    border-left:12px solid #fffdf5; margin-right:-3px;
+  }
+  .media-toggle.paused .bars{ display:none; }
+  .media-toggle.paused .tri{ display:block; }
+  .hero-toggle{ bottom:20px; right:20px; width:44px; height:44px; }
+  .carousel-toggle{ bottom:10px; left:14px; }
+
+  /* clips collage */
+  .clips-collage{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:10px;
+  }
+  .clip-tile{
+    position:relative; border-radius:6px; overflow:hidden; background:#000; cursor:pointer;
+  }
+  .clip-tile video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .clip-tile.tile-big{ grid-column:span 2; grid-row:span 2; }
+  .clip-play{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.25);
+    transition:opacity .25s, background .25s;
+  }
+  .clip-play::after{
+    content:""; display:block; width:0; height:0; flex-shrink:0;
+    border-top:11px solid transparent; border-bottom:11px solid transparent;
+    border-left:18px solid #fff; margin-left:4px;
+  }
+  .clip-tile.playing .clip-play{ opacity:0; pointer-events:none; }
+
+  .clip-lightbox{
+    position:fixed; inset:0; z-index:300; background:rgba(10,9,6,0.92);
+    display:none; align-items:center; justify-content:center;
+  }
+  .clip-lightbox.open{ display:flex; }
+  .clip-lightbox video{
+    max-width:92vw; max-height:88vh; width:auto; height:auto;
+    border-radius:6px; background:#000;
+  }
+  .clip-lightbox button{
+    position:absolute; top:18px; left:18px; z-index:301;
+    width:40px; height:40px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(255,255,255,0.15); color:#fff; font-size:22px; line-height:1;
+  }
+  /* contact form */
+  .contact-wrap{ max-width:520px; margin:0 auto; }
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:12.5px; font-weight:700; color:var(--ink-dim); margin-bottom:6px; }
+  .form-row input, .form-row textarea{
+    width:100%; font-family:'Assistant', sans-serif; font-size:14.5px;
+    padding:12px 14px; border-radius:3px; border:1px solid var(--surface-line);
+    background:var(--surface); color:var(--ink); direction:rtl; resize:vertical;
+  }
+  .form-row input::placeholder, .form-row textarea::placeholder{ color:#b7ab93; }
+  .cta{
+    display:inline-block; background:var(--red); color:#fff; font-weight:700; font-size:15px;
+    padding:13px 30px; border-radius:3px; text-decoration:none; border:1px solid var(--red-deep);
+    white-space:nowrap; cursor:pointer;
+  }
+  .form-note{ font-size:11.5px; color:var(--ink-dim); margin-top:14px; text-align:center; }
+
+  /* footer */
+  footer{ background:var(--ink); color:#cbc2ae; padding:18px 0 14px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; margin-bottom:14px; }
+  .footer-brand{ display:flex; }
+  .footer-brand img{ height:130px; width:auto; max-width:none; }
+  .footer-links{ display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+  .footer-links a{ color:#cbc2ae; text-decoration:none; font-size:13.5px; }
+  .footer-social{ display:flex; gap:14px; }
+  .footer-social a{ color:#cbc2ae; text-decoration:none; font-size:13.5px; font-weight:700; }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08); padding-top:18px;
+    font-size:12px; text-align:center; color:#bcb094;
+  }
+
+  @media (max-width:640px){
+    .clips-collage{ grid-template-columns:repeat(2,1fr); grid-auto-rows:120px; }
+    .clip-tile.tile-big{ grid-column:span 2; grid-row:span 2; }
+    .footer-grid{ justify-content:center; text-align:center; }
+    .footer-brand{ width:100%; justify-content:center; }
+    .footer-brand img{ height:auto; width:min(44%,170px); }
+
+    nav .wrap{ height:auto; min-height:64px; padding-top:10px; padding-bottom:10px; }
+    .nav-links{ gap:14px; }
+    .nav-links li{ display:none; }
+    .nav-links li:has(.nav-cta){ display:list-item; }
+    .nav-cta{ padding:8px 14px; font-size:12.5px; }
+
+    .about-grid{ grid-template-columns:1fr; gap:22px; }
+    .about-grid img{ height:220px; }
+
+    .option-grid{ grid-template-columns:1fr; gap:16px; }
+
+    .show-grid{ grid-template-columns:1fr; }
+
+    .carousel{ height:260px; }
+    .carousel-slide{ flex-basis:70%; }
+  }
+</style>
+</head>
+<body>
+
+
+<a href="#main" class="skip-link">דלג לתוכן הראשי</a>
+<h1 class="visually-hidden">תירס חם - בירה ונשירה - הופעות שירה בציבור</h1>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img class="mic-img" src="nav-mic-soft.png" alt="">
+      <img class="wordmark-img" src="nav-wordmark-soft.png" alt="תירס חם">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">מי אנחנו</a></li>
+      <li><a href="#shows">מופעים</a></li>
+      <li><a href="#clips">קליפים</a></li>
+      <li><a href="#gallery">גלריה</a></li>
+      <li><a href="#contact">צור קשר</a></li>
+      <li><a class="nav-cta" href="tel:0506391216">050-6391216</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="float-contact">
+  <a class="float-icon wa" href="https://wa.me/972506391216" target="_blank" rel="noopener" aria-label="וואטסאפ">
+    <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4C9.4 4 4 9.4 4 16c0 2.2.6 4.3 1.7 6.1L4 28l6.1-1.6c1.7.9 3.7 1.4 5.9 1.4 6.6 0 12-5.4 12-12S22.6 4 16 4zm0 21.8c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.6.9 1-3.5-.2-.4C6.6 19.6 6 17.8 6 16c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 9.8-10 9.8zm5.5-7.4c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C13.9 12 13.4 10.8 13.2 10.3c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s1 2.5 1.1 2.6c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+  </a>
+  <a class="float-icon ig" href="https://instagram.com/tiraschamusic" target="_blank" rel="noopener" aria-label="אינסטגרם">
+    <svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21.5" cy="10.5" r="1.3" fill="#fff"/></svg>
+  </a>
+  <a class="float-icon fb" href="https://www.facebook.com/tiraschamusic" target="_blank" rel="noopener" aria-label="פייסבוק">
+    <svg viewBox="0 0 32 32"><text x="16" y="22" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Arial">f</text></svg>
+  </a>
+  <a class="float-icon msg" href="https://m.me/tiraschamusic" target="_blank" rel="noopener" aria-label="מסנג'ר">
+    <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4C9 4 4 8.6 4 15c0 3.5 1.6 6.5 4.1 8.6V28l3.7-2c1.3.4 2.7.6 4.2.6 7 0 12-4.6 12-11S23 4 16 4zm1.2 14.8l-3-3.2-6 3.2 6.6-7 3.1 3.2 5.9-3.2-6.6 7z"/></svg>
+  </a>
+</div>
+
+<div class="hero-outer" id="main">
+<div class="hero-video" id="heroVideo">
+  <video class="active" muted playsinline></video>
+  <video muted playsinline></video>
+  <div class="scrim"></div>
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="logo-soft-yellow.png" alt="תירס חם">
+      <span class="logo-sparkle s1"></span>
+      <span class="logo-sparkle s2"></span>
+      <span class="logo-sparkle s3"></span>
+      <span class="logo-sparkle s4"></span>
+    </div>
+    <div class="hero-quote">
+      <p class="hq-label">חוקי הפורמט:</p>
+      <p class="hq-body">מותר לזייף, מותר לטעות במילים, מותר לא להיות בקצב.</p>
+      <p class="hq-punch">0% ציניות, 100% ביטחון עצמי</p>
+    </div>
+  </div>
+  <button type="button" id="heroToggle" class="media-toggle hero-toggle" aria-label="עצור וידאו רקע" aria-pressed="false">
+    <span class="bars"><span></span><span></span></span>
+    <span class="tri"></span>
+  </button>
+</div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <img src="about-photo.jpeg" alt="תירס חם בהופעה">
+    <div class="about-text">
+      <h2>מי אנחנו</h2>
+      <p>אנחנו אסיף וג'ורדי, שני חברי ילדות מקיבוצים באזור עמק חפר.</p>
+      <p>כל חיינו גדלנו עם מוזיקה, ובפרט מוסיקה ישראלית.</p>
+      <p>חווינו בילדותנו בקיבוץ את ערבי השירה בציבור ומסיבות הבירה ונשירה הגדולות של אותה תקופה, ושם התחלנו את דרכנו ועל הדרך גם התאמנו את עצמנו לפורמט ה״קצת״ יותר מודרני של היום. אז אם זה ליד המדורה, על במה, על מחצלת בדשא או סתם על הספה בסלון, בואו איתנו ונתאים את האירוע שלכם כך שיהיה הכי נכון בשבילכם, מרגע בחירת השירים ועד הרגע שכולם שרים ביחד. רק שלא נפסיק לשיר.</p>
+    </div>
+  </div>
+</section>
+
+<section class="surface-section" id="booking">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>לאן תרצו אותנו</h2>
+      <p>כל פורמט מותאם למקום ולקהל - תגידו לנו מה האירוע, ונתאים את המופע</p>
+    </div>
+    <div class="option-grid">
+      <div class="option-card has-bg" style="background-image:url('carousel-31.jpg');">
+        <h3>אירוע פרטי</h3>
+        <p>בואו לשיר איתנו ביום ההולדת שלכם, בר מצווה, או סתם באירוע משפחתי. יכולים להגיע אליכם הביתה, לחצר, או לכל מקום שרק תרצו.</p>
+      </div>
+      <div class="option-card has-bg" style="background-image:url('carousel-02.jpg');">
+        <h3>אירועים ליישובים</h3>
+        <p>אם זה יום העצמאות, חנוכה, סוכות, חג שבועות, חג הקיבוץ, או כל אירוע שתרצו לשלב אותנו עם הקהילה שלכם, נשמח לקחת חלק.</p>
+      </div>
+      <div class="option-card has-bg" style="background-image:url('carousel-35.jpg');">
+        <h3>אירועי חברה</h3>
+        <p>תנו לעובדים שלכם חוויה קצת שונה מהרגיל - בין אם זה <span lang="en" dir="ltr">happy hour</span>, מסיבת חברה, פעילות גיבוש מחוץ למשרד, או ריטריט עובדים. מבטיחים שכיף איתנו.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shows">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>מופעים קרובים</h2>
+      <p>הופעות שפתוחות לכולם</p>
+    </div>
+    <div class="show-grid">
+      <div class="show-card">
+        <div class="show-date"><div class="d">27</div><div class="m">דצמ׳</div></div>
+        <div class="show-info">
+          <span class="badge-sm">סוגרים את 2026</span>
+          <h3>אוזן בר, תל אביב</h3>
+          <p>21:30 · דלתות 20:30</p>
+          <a class="show-link" href="https://go-out.co/event/1796383710467?ref=a39g011e33" target="_blank" rel="noopener">לפרטים ולכרטיסים ←</a>
+        </div>
+        <img class="show-flyer" src="flyer-27dec.webp" alt="פלייר האירוע - בירה ונשירה, סוגרים את 2026">
+      </div>
+      <div class="show-card">
+        <div class="show-date"><div class="d">24</div><div class="m">ינו׳</div></div>
+        <div class="show-info">
+          <h3>אוזן בר, תל אביב</h3>
+          <p>פרטים בהמשך</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="surface-section" id="clips">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>מהבמה שלנו</h2>
+    </div>
+    <div class="clips-collage" id="clipsCollage">
+      <div class="clip-tile tile-big" data-full="full_tachtonim.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="prev_tachtonim.mp4" style="object-position:center 12%;"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_novozen.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="prev_novozen.mp4" style="object-position:center 20%;"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_wa02.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_wa02_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_ashem.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_ashem_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_wa07.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_wa07_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_wa08.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_wa08_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_barn.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_barn_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_wa07v.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_wa07v_a.mp4"></video><span class="clip-play"></span></div>
+      <div class="clip-tile" data-full="full_wa08v.mp4" tabindex="0" role="button" aria-label="נגן קליפ וידאו"><video loop playsinline preload="metadata" src="clip_wa08v_a.mp4"></video><span class="clip-play"></span></div>
+    </div>
+
+    <div class="clip-lightbox" id="clipLightbox" role="dialog" aria-modal="true" aria-label="נגן קליפ וידאו">
+      <video id="lightboxVideo" controls playsinline></video>
+      <button type="button" id="lightboxClose" aria-label="סגירה">&times;</button>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>רגעים יפים שנתפסו בעדשה</h2>
+    </div>
+    <div class="carousel" id="galleryCarousel" role="region" aria-roledescription="קרוסלה" aria-label="גלריית תמונות מהופעות">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide" role="img" aria-label="תמונה 1 מהופעות תירס חם" style="background-image:url('carousel-01.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 2 מהופעות תירס חם" style="background-image:url('carousel-02.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 3 מהופעות תירס חם" style="background-image:url('carousel-03.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 4 מהופעות תירס חם" style="background-image:url('carousel-04.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 5 מהופעות תירס חם" style="background-image:url('carousel-05.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 6 מהופעות תירס חם" style="background-image:url('carousel-06.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 7 מהופעות תירס חם" style="background-image:url('carousel-07.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 8 מהופעות תירס חם" style="background-image:url('carousel-08.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 9 מהופעות תירס חם" style="background-image:url('carousel-09.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 11 מהופעות תירס חם" style="background-image:url('carousel-11.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 12 מהופעות תירס חם" style="background-image:url('carousel-12.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 13 מהופעות תירס חם" style="background-image:url('carousel-13.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 14 מהופעות תירס חם" style="background-image:url('carousel-14.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 15 מהופעות תירס חם" style="background-image:url('carousel-15.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 16 מהופעות תירס חם" style="background-image:url('carousel-16.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 17 מהופעות תירס חם" style="background-image:url('carousel-17.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 18 מהופעות תירס חם" style="background-image:url('carousel-18.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 19 מהופעות תירס חם" style="background-image:url('carousel-19.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 20 מהופעות תירס חם" style="background-image:url('carousel-20.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 21 מהופעות תירס חם" style="background-image:url('carousel-21.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 22 מהופעות תירס חם" style="background-image:url('carousel-22.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 23 מהופעות תירס חם" style="background-image:url('carousel-23.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 24 מהופעות תירס חם" style="background-image:url('carousel-24.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 25 מהופעות תירס חם" style="background-image:url('carousel-25.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 26 מהופעות תירס חם" style="background-image:url('carousel-26.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 27 מהופעות תירס חם" style="background-image:url('carousel-27.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 30 מהופעות תירס חם" style="background-image:url('carousel-30.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 31 מהופעות תירס חם" style="background-image:url('carousel-31.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 32 מהופעות תירס חם" style="background-image:url('carousel-32.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 33 מהופעות תירס חם" style="background-image:url('carousel-33.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 34 מהופעות תירס חם" style="background-image:url('carousel-34.jpg');"></div>
+        <div class="carousel-slide" role="img" aria-label="תמונה 35 מהופעות תירס חם" style="background-image:url('carousel-35.jpg');"></div>
+      </div>
+      <div class="carousel-dots" id="carouselDots" aria-hidden="true"></div>
+      <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="התמונה הקודמת">&#8249;</button>
+      <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="התמונה הבאה">&#8250;</button>
+      <button type="button" id="carouselToggle" class="media-toggle carousel-toggle" aria-label="עצור סיבוב אוטומטי" aria-pressed="false">
+        <span class="bars"><span></span><span></span></span>
+        <span class="tri"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    const carousel = document.getElementById('galleryCarousel');
+    const track = document.getElementById('carouselTrack');
+    const dotsWrap = document.getElementById('carouselDots');
+    const real = Array.from(track.children);
+    const N = real.length;
+    const K = 4; // clones on each side - must cover the visible "wheel" falloff
+
+    // clone the last K slides before the real ones, and the first K after -
+    // so stepping past the last real slide visually continues into the first
+    const headClones = real.slice(N - K).map(s => s.cloneNode(true));
+    const tailClones = real.slice(0, K).map(s => s.cloneNode(true));
+    // clones are purely visual duplicates for the loop effect - hide them from screen readers
+    headClones.forEach(c => c.setAttribute('aria-hidden', 'true'));
+    tailClones.forEach(c => c.setAttribute('aria-hidden', 'true'));
+    headClones.forEach(c => track.insertBefore(c, track.firstChild));
+    tailClones.forEach(c => track.appendChild(c));
+    const slides = Array.from(track.children); // length N + 2K, real ones at [K, K+N-1]
+
+    for (let i = 0; i < N; i++){
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('on');
+      dotsWrap.appendChild(dot);
+    }
+    const dots = Array.from(dotsWrap.children);
+
+    let current = K; // index into `slides`, starts at the first real slide
+    let autoTimer;
+    let correctionPending = false;
+    let isPaused = false;
+
+    function paint(){
+      if (!slides[current]) return;
+      const containerWidth = carousel.clientWidth;
+      const slideWidth = slides[current].offsetWidth;
+      const gap = 14;
+      const offset = containerWidth / 2 - slideWidth / 2 - current * (slideWidth + gap);
+      track.style.transform = `translateX(${offset}px)`;
+      slides.forEach((s, idx) => {
+        const dist = Math.abs(idx - current);
+        const scale = Math.max(1 - dist * 0.18, 0.35);
+        const opacity = Math.max(1 - dist * 0.22, 0.15);
+        const sat = Math.max(1 - dist * 0.3, 0.25);
+        s.style.transform = `scale(${scale})`;
+        s.style.opacity = opacity;
+        s.style.filter = dist === 0 ? 'none' : `saturate(${sat})`;
+        s.style.zIndex = 100 - dist;
+        s.classList.toggle('current', idx === current);
+      });
+      const realIdx = ((current - K) % N + N) % N;
+      dots.forEach((d, idx) => d.classList.toggle('on', idx === realIdx));
+    }
+
+    function render(){ paint(); }
+
+    function goTo(idx){
+      current = idx;
+      track.style.transition = '';
+      paint();
+      // if we've stepped into clone territory, silently snap back into the
+      // real range right after the slide transition finishes - same spot,
+      // so the loop feels continuous instead of jumping back visually.
+      // The modulo handles any amount of overshoot, and correctionPending
+      // stops rapid input from scheduling overlapping corrections.
+      if ((current < K || current >= K + N) && !correctionPending){
+        correctionPending = true;
+        setTimeout(() => {
+          current = ((current - K) % N + N) % N + K;
+          track.style.transition = 'none';
+          paint();
+          void track.offsetWidth; // force reflow before re-enabling transition
+          track.style.transition = '';
+          correctionPending = false;
+        }, 720);
+      }
+    }
+
+    function startAuto(){
+      clearInterval(autoTimer);
+      if (isPaused) return;
+      autoTimer = setInterval(() => goTo(current + 1), 3500);
+    }
+
+    goTo(K);
+    startAuto();
+    window.addEventListener('resize', render);
+
+    // mouse-wheel control: horizontal wheel (trackpad swipe / side-wheel),
+    // or vertical wheel + Shift (standard horizontal-scroll convention)
+    let wheelLock = false;
+    carousel.addEventListener('wheel', (e) => {
+      const delta = e.shiftKey ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 12) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      goTo(current + (delta > 0 ? 1 : -1));
+      startAuto();
+      setTimeout(() => { wheelLock = false; }, 450);
+    }, { passive:false });
+
+    // arrow buttons - for anyone without a side-scroll wheel / trackpad
+    document.getElementById('carouselPrev').addEventListener('click', () => {
+      goTo(current - 1);
+      startAuto();
+    });
+    document.getElementById('carouselNext').addEventListener('click', () => {
+      goTo(current + 1);
+      startAuto();
+    });
+
+    const carouselToggle = document.getElementById('carouselToggle');
+    carouselToggle.addEventListener('click', () => {
+      isPaused = !isPaused;
+      carouselToggle.classList.toggle('paused', isPaused);
+      carouselToggle.setAttribute('aria-pressed', String(isPaused));
+      carouselToggle.setAttribute('aria-label', isPaused ? 'הפעל סיבוב אוטומטי' : 'עצור סיבוב אוטומטי');
+      if (isPaused) clearInterval(autoTimer); else startAuto();
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    // click-to-play clips: paused and muted at rest, the clicked tile plays
+    // with sound and every other tile pauses and resets
+    // clicking a tile opens a lightbox with the full (sound-on) clip,
+    // shown at its own native aspect ratio - never cropped
+    const tiles = Array.from(document.querySelectorAll('#clipsCollage .clip-tile'));
+    const lightbox = document.getElementById('clipLightbox');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    let lastFocused = null;
+
+    function openLightbox(src, trigger){
+      lastFocused = trigger || document.activeElement;
+      lightboxVideo.src = src;
+      lightbox.classList.add('open');
+      lightboxVideo.currentTime = 0;
+      lightboxVideo.play();
+      lightboxClose.focus();
+    }
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      if (lastFocused) lastFocused.focus();
+    }
+
+    tiles.forEach(tile => {
+      tile.addEventListener('click', () => openLightbox(tile.dataset.full, tile));
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+          e.preventDefault();
+          openLightbox(tile.dataset.full, tile);
+        }
+      });
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+  })();
+</script>
+
+<section id="contact">
+  <div class="wrap contact-wrap">
+    <div class="section-head">
+      <h2>בואו נדבר על ההופעה הבאה</h2>
+      <p>השאירו פרטים ונחזור אליכם עם כל האפשרויות</p>
+    </div>
+    <form action="https://formsubmit.co/tiraschamusic@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="פנייה חדשה מהאתר - תירס חם">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="form-row">
+        <label for="name">שם מלא</label>
+        <input id="name" name="שם מלא" type="text" placeholder="השם שלך" required>
+      </div>
+      <div class="form-row">
+        <label for="email">אימייל</label>
+        <input id="email" name="אימייל" type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-row">
+        <label for="msg">ספרו לנו על האירוע</label>
+        <textarea id="msg" name="פרטי האירוע" rows="4" placeholder="תאריך, מקום, כמה אנשים בערך..."></textarea>
+      </div>
+      <button class="cta" type="submit">שליחה</button>
+    </form>
+    <p class="form-note">נחזור אליכם תוך יום עסקים אחד</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo-footer.png" alt="תירס חם">
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">מי אנחנו</a></li>
+        <li><a href="#shows">מופעים</a></li>
+        <li><a href="#clips">קליפים</a></li>
+        <li><a href="#gallery">גלריה</a></li>
+        <li><a href="#contact">צור קשר</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://instagram.com/tiraschamusic" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/tiraschamusic" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 תירס חם · בירה ונשירה</div>
+  </div>
+</footer>
+
+<script>
+  const playlist = [
+    'clip_cnv_a.mp4','clip_wa02_a.mp4','clip_ashem_a.mp4','clip_wa07_a.mp4',
+    'clip_wa08_a.mp4','clip_barn_a.mp4','clip_wa07v_a.mp4','clip_wa08v_a.mp4'
+  ];
+  for (let i = playlist.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [playlist[i], playlist[j]] = [playlist[j], playlist[i]];
+  }
+  const videos = Array.from(document.querySelectorAll('#heroVideo video'));
+  let activeIdx = 0, playlistPos = 0;
+
+  function loadInto(videoEl, pos){
+    videoEl.src = playlist[pos % playlist.length];
+    videoEl.load();
+  }
+
+  function playActive(){
+    const v = videos[activeIdx];
+    v.currentTime = 0;
+    v.play();
+    v.classList.add('active');
+    videos[1 - activeIdx].classList.remove('active');
+    // start buffering the clip after next, well ahead of when it's needed
+    loadInto(videos[1 - activeIdx], playlistPos + 1);
+  }
+
+  videos.forEach((v, i) => {
+    v.addEventListener('ended', () => {
+      if (i !== activeIdx) return;
+      playlistPos++;
+      activeIdx = 1 - activeIdx;
+      playActive();
+    });
+  });
+
+  // preload the first two clips, then start as soon as the first is ready
+  loadInto(videos[0], 0);
+  loadInto(videos[1], 1);
+  videos[0].addEventListener('loadeddata', () => playActive(), { once:true });
+
+  const heroToggle = document.getElementById('heroToggle');
+  let heroPaused = false;
+  heroToggle.addEventListener('click', () => {
+    heroPaused = !heroPaused;
+    heroToggle.classList.toggle('paused', heroPaused);
+    heroToggle.setAttribute('aria-pressed', String(heroPaused));
+    heroToggle.setAttribute('aria-label', heroPaused ? 'הפעל וידאו רקע' : 'עצור וידאו רקע');
+    if (heroPaused) videos[activeIdx].pause(); else videos[activeIdx].play();
+  });
+</script>
+
+</body>
+</html>
