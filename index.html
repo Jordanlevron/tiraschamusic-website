@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תירס חם</title>
+<title>תירס חם - בירה ונשירה</title>
+<link rel="icon" type="image/png" href="favicon-mic.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
 
@@ -753,58 +754,6 @@
     <div class="footer-bottom">© 2026 תירס חם · בירה ונשירה</div>
   </div>
 </footer>
-
-<script>
-  const playlist = [
-    'clip_cnv_a.mp4','clip_wa02_a.mp4','clip_ashem_a.mp4','clip_wa07_a.mp4',
-    'clip_wa08_a.mp4','clip_barn_a.mp4','clip_wa07v_a.mp4','clip_wa08v_a.mp4'
-  ];
-  for (let i = playlist.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [playlist[i], playlist[j]] = [playlist[j], playlist[i]];
-  }
-  const videos = Array.from(document.querySelectorAll('#heroVideo video'));
-  let activeIdx = 0, playlistPos = 0;
-
-  function loadInto(videoEl, pos){
-    videoEl.src = playlist[pos % playlist.length];
-    videoEl.load();
-  }
-
-  function playActive(){
-    const v = videos[activeIdx];
-    v.currentTime = 0;
-    v.play();
-    v.classList.add('active');
-    videos[1 - activeIdx].classList.remove('active');
-    // start buffering the clip after next, well ahead of when it's needed
-    loadInto(videos[1 - activeIdx], playlistPos + 1);
-  }
-
-  videos.forEach((v, i) => {
-    v.addEventListener('ended', () => {
-      if (i !== activeIdx) return;
-      playlistPos++;
-      activeIdx = 1 - activeIdx;
-      playActive();
-    });
-  });
-
-  // preload the first two clips, then start as soon as the first is ready
-  loadInto(videos[0], 0);
-  loadInto(videos[1], 1);
-  videos[0].addEventListener('loadeddata', () => playActive(), { once:true });
-
-  const heroToggle = document.getElementById('heroToggle');
-  let heroPaused = false;
-  heroToggle.addEventListener('click', () => {
-    heroPaused = !heroPaused;
-    heroToggle.classList.toggle('paused', heroPaused);
-    heroToggle.setAttribute('aria-pressed', String(heroPaused));
-    heroToggle.setAttribute('aria-label', heroPaused ? 'הפעל וידאו רקע' : 'עצור וידאו רקע');
-    if (heroPaused) videos[activeIdx].pause(); else videos[activeIdx].play();
-  });
-</script>
 
 </body>
 </html>
