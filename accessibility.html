@@ -7,20 +7,57 @@
 <link rel="icon" type="image/png" href="favicon-mic.png?v=2">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&display=swap');
+
   :root{
-    --bg:#f6efc4; --surface:#fffdf5; --surface-line:rgba(74,66,56,0.12);
-    --ink:#4a4238; --ink-dim:#6a5c47; --red:#c97067; --red-deep:#a85650;
+    --bg:#f6efc4;
+    --surface:#fffdf5;
+    --surface-line: rgba(74,66,56,0.12);
+    --ink:#4a4238;
+    --ink-dim:#6a5c47;
+    --red:#c97067;
+    --red-deep:#a85650;
+    --yellow:#ecf85e;
+    --label-gold:#7a5d16;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:var(--bg); color:var(--ink); font-family:'Assistant',"Segoe UI",Arial,sans-serif;
-    direction:rtl; line-height:1.7;
+    direction:rtl; line-height:1.6;
   }
-  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
-  header{ background:#4a4238; padding:18px 0; }
-  header a{ color:#f6efc4; text-decoration:none; font-weight:700; font-size:15px; }
+  h1,h2,h3{text-wrap:balance; margin:0;}
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:absolute; top:-100px; right:10px; z-index:1000;
+    background:var(--red-deep); color:#fff; padding:10px 18px; border-radius:4px;
+    text-decoration:none; font-weight:700; transition:top .2s;
+  }
+  .skip-link:focus{ top:10px; }
+
+  /* ---------- nav ---------- */
+  nav{ position:sticky; top:0; z-index:40; background:#4a4238; }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1040px; }
+  .brand{ display:flex; align-items:center; gap:6px; text-decoration:none; }
+  .brand .wordmark-img{ height:28px; width:auto; }
+  .brand .mic-img{ height:38px; width:auto; }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{ font-size:14px; font-weight:600; color:#f6efc4; text-decoration:none; opacity:.85; }
+  .nav-links a:hover{ opacity:1; }
+  .nav-cta{
+    background:var(--red-deep); color:#fff !important; font-weight:700; font-size:13.5px;
+    padding:9px 18px; border-radius:4px; opacity:1 !important; direction:ltr;
+  }
+
+  /* ---------- page content ---------- */
   main{ padding:48px 0 72px; }
+  .content{ max-width:760px; margin:0 auto; }
   h1{ font-family:'Suez One', serif; font-size:30px; margin:0 0 8px; }
   .updated{ color:var(--ink-dim); font-size:13px; margin:0 0 32px; }
   h2{ font-size:19px; margin:28px 0 10px; }
@@ -32,18 +69,60 @@
     padding:20px 24px; margin-top:16px;
   }
   .contact-box a{ color:var(--red-deep); font-weight:700; text-decoration:none; }
-  footer{ background:#4a4238; color:#bcb094; text-align:center; padding:20px; font-size:12px; }
-  footer a{ color:#bcb094; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--ink); color:#cbc2ae; padding:18px 0 14px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; margin-bottom:14px; }
+  .footer-brand{ display:flex; }
+  .footer-brand img{ height:130px; width:auto; max-width:none; }
+  .footer-links{ display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+  .footer-links a{ color:#cbc2ae; text-decoration:none; font-size:13.5px; }
+  .footer-social{ display:flex; gap:14px; }
+  .footer-social a{ color:#cbc2ae; text-decoration:none; font-size:13.5px; font-weight:700; }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08); padding-top:18px;
+    font-size:12px; text-align:center; color:#bcb094;
+  }
+  .footer-legal{ display:inline-block; margin-inline-start:12px; }
+  .footer-legal a{ color:#bcb094; text-decoration:underline; }
+  .footer-legal span[aria-hidden]{ margin:0 6px; }
+
+  @media (max-width:640px){
+    .footer-grid{ justify-content:center; text-align:center; }
+    .footer-brand{ width:100%; justify-content:center; }
+    .footer-brand img{ height:auto; width:min(44%,170px); }
+
+    nav .wrap{ height:auto; min-height:64px; padding-top:10px; padding-bottom:10px; }
+    .nav-links{ gap:14px; }
+    .nav-links li{ display:none; }
+    .nav-links li:has(.nav-cta){ display:list-item; }
+    .nav-cta{ padding:8px 14px; font-size:12.5px; }
+  }
 </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a href="index.html">&larr; חזרה לאתר תירס חם</a>
-    </div>
-  </header>
-  <main>
-    <div class="wrap">
+<a href="#main" class="skip-link">דלג לתוכן הראשי</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="mic-img" src="nav-mic-soft.png" alt="">
+      <img class="wordmark-img" src="nav-wordmark-soft.png" alt="תירס חם">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">מי אנחנו</a></li>
+      <li><a href="index.html#shows">מופעים</a></li>
+      <li><a href="index.html#clips">קליפים</a></li>
+      <li><a href="index.html#gallery">גלריה</a></li>
+      <li><a href="index.html#contact">צור קשר</a></li>
+      <li><a class="nav-cta" href="tel:0506391216">050-6391216</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <div class="content">
       <h1>הצהרת נגישות</h1>
       <p class="updated">עדכון אחרון: דצמבר 2026</p>
 
@@ -76,9 +155,36 @@
         <p style="margin:0;">אימייל: <a href="mailto:tiraschamusic@gmail.com">tiraschamusic@gmail.com</a></p>
       </div>
     </div>
-  </main>
-  <footer>
-    <div class="wrap">© 2026 תירס חם · <a href="index.html">חזרה לאתר</a></div>
-  </footer>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo-footer.png" alt="תירס חם">
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html#about">מי אנחנו</a></li>
+        <li><a href="index.html#shows">מופעים</a></li>
+        <li><a href="index.html#clips">קליפים</a></li>
+        <li><a href="index.html#gallery">גלריה</a></li>
+        <li><a href="index.html#contact">צור קשר</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://instagram.com/tiraschamusic" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/tiraschamusic" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 תירס חם · בירה ונשירה
+      <span class="footer-legal">
+        <a href="accessibility.html">הצהרת נגישות</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">מדיניות פרטיות</a>
+      </span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
