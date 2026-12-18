@@ -310,6 +310,9 @@
     border-top:1px solid rgba(255,255,255,0.08); padding-top:18px;
     font-size:12px; text-align:center; color:#bcb094;
   }
+  .footer-legal{ display:inline-block; margin-inline-start:12px; }
+  .footer-legal a{ color:#bcb094; text-decoration:underline; }
+  .footer-legal span[aria-hidden]{ margin:0 6px; }
 
   @media (max-width:640px){
     .clips-collage{ grid-template-columns:repeat(2,1fr); grid-auto-rows:120px; }
@@ -803,7 +806,14 @@
         <a href="https://www.facebook.com/tiraschamusic" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
-    <div class="footer-bottom">© 2026 תירס חם · בירה ונשירה</div>
+    <div class="footer-bottom">
+      © 2026 תירס חם · בירה ונשירה
+      <span class="footer-legal">
+        <a href="accessibility.html">הצהרת נגישות</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">מדיניות פרטיות</a>
+      </span>
+    </div>
   </div>
 </footer>
 
